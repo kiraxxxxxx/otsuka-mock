@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大塚HD 直営EC サイトマップ（案）</title>
+<style>
+  :root{
+    --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --line:#c3c2b7;
+    --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      --plane:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --line:#383835; --c1:#3987e5; --c2:#d95926; --c3:#199e70;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 20px 60px}
+  h1{font-size:21px;margin:0 0 6px}
+  .sub{font-size:13px;color:var(--ink2);line-height:1.8;margin:0 0 26px}
+  section{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:22px;margin-bottom:18px}
+  h2{font-size:15px;margin:0 0 3px}
+  .note{font-size:12.5px;color:var(--ink2);margin:0 0 18px;line-height:1.75}
+
+  .tree{font-size:13px;line-height:1.6}
+  .node{border:1px solid var(--grid);border-radius:8px;padding:9px 13px;background:var(--plane);display:inline-block;min-width:150px}
+  .node b{display:block;font-size:13px;font-weight:600}
+  .node i{font-style:normal;font-size:11px;color:var(--muted);display:block;margin-top:2px}
+  .lv1{border-left:3px solid var(--c2)}
+  .lv2{border-left:3px solid var(--c1)}
+  .lv3{border-left:3px solid var(--c3)}
+  .info{border-left:3px solid var(--line)}
+  .row{display:flex;gap:12px;align-items:flex-start;margin-bottom:11px;flex-wrap:wrap}
+  .col{flex:1;min-width:250px}
+  .kids{margin:9px 0 0 20px;padding-left:16px;border-left:1px dashed var(--line);display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+  .grp-hd{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--grid)}
+  .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;font-weight:600}
+  .t-new{background:color-mix(in srgb,var(--c2) 15%,transparent);color:var(--c2)}
+  .t-key{background:color-mix(in srgb,var(--c1) 15%,transparent);color:var(--c1)}
+  .t-tmp{background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--ink2)}
+  ul.pl{margin:0;padding-left:1.2em;font-size:12.5px;line-height:1.9;color:var(--ink2)}
+  ul.pl b{color:var(--ink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:16px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .bar{width:3px;height:13px;border-radius:2px;display:inline-block}
+  footer{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.8;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>大塚HD 直営EC ── サイトマップ（案）</h1>
+<p class="sub">2026年7月29日 ／ BASEの現構成（24商品・8カテゴリ）とYahoo!店（11カテゴリ）の実測をもとに再設計。<br>
+骨格は3つ：<b>①品種で選べる</b>／<b>②価格に階段がある</b>（マイスターセレクトを頂点に）／<b>③定期便を主役に置く</b>。</p>
+
+<div class="legend">
+  <span><i class="bar" style="background:var(--c2)"></i>主要導線</span>
+  <span><i class="bar" style="background:var(--c1)"></i>商品カテゴリ</span>
+  <span><i class="bar" style="background:var(--c3)"></i>ブランドを伝える</span>
+  <span><i class="bar" style="background:var(--line)"></i>必須ページ</span>
+  <span><span class="tag t-new">新設</span>今の店には無い</span>
+  <span><span class="tag t-tmp">期間限定</span>復活後は畳む</span>
+</div>
+
+<section>
+  <h2>① 買う導線</h2>
+  <p class="note">お米の買い方は「品種で選ぶ人」と「使い方で選ぶ人」に分かれる。両方の入口を用意し、どちらからでも同じ商品にたどり着ける形にする。</p>
+
+  <div class="row">
+    <div class="col">
+      <div class="node lv1"><b>トップ</b><i>/</i></div>
+      <div class="kids">
+        <div class="node lv2"><b>商品一覧</b><i>/collections/all</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grp-hd">品種で選ぶ ── 目利きの結果を見せる場所</div>
+  <div class="row">
+    <div class="node lv2"><b>さがびより</b><i>16年連続 特A</i></div>
+    <div class="node lv2"><b>夢しずく</b><i></i></div>
+    <div class="node lv2"><b>コシヒカリ</b><i>棚田米</i></div>
+    <div class="node lv2"><b>ヒノヒカリ</b><i></i></div>
+  </div>
+
+  <div class="grp-hd">グレードで選ぶ <span class="tag t-new">新設</span> ── 価格の階段をつくる</div>
+  <div class="row">
+    <div class="node lv2"><b>マイスターセレクト</b><i>上位・特選 ／ 名称は伊万里の返礼品から</i></div>
+    <div class="node lv2"><b>定番</b><i>お米マイスター厳選米</i></div>
+    <div class="node lv2"><b>生活応援米</b><i>ブレンド・普段づかい</i></div>
+  </div>
+
+  <div class="grp-hd">かたちで選ぶ</div>
+  <div class="row">
+    <div class="node lv2"><b>白米</b></div>
+    <div class="node lv2"><b>無洗米</b><i>真空パックあり</i></div>
+    <div class="node lv2"><b>玄米</b><i>特選玄米</i></div>
+    <div class="node lv2"><b>もち米</b></div>
+  </div>
+
+  <div class="grp-hd">お米以外</div>
+  <div class="row">
+    <div class="node lv2"><b>佐賀県産 雑穀</b><i>Yahoo!で21品・伸長中</i></div>
+    <div class="node lv2"><b>米粉</b><i>4品</i></div>
+    <div class="node lv2"><b>ひなたまる／もち麦</b></div>
+  </div>
+
+  <div class="grp-hd">まとめて買う</div>
+  <div class="row">
+    <div class="col">
+      <div class="node lv1"><b>定期便</b><span class="tag t-key">主役</span><i>/collections/subscription</i></div>
+      <div class="kids">
+        <div class="node lv2"><b>頻度で選ぶ</b><i>毎月 ／ 隔月 ／ 3ヶ月ごと</i></div>
+        <div class="node lv2"><b>容量で選ぶ</b><i>5kg ／ 10kg</i></div>
+        <div class="node lv2"><b>お試し3回コース</b><span class="tag t-new">新設</span><i>ふるさと納税の定期便6種が下敷き</i></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="node lv1"><b>業務用</b><i>/collections/business</i></div>
+      <div class="kids">
+        <div class="node lv2"><b>10kg ／ 20kg</b><i>飲食店・給食向け</i></div>
+        <div class="node lv2"><b>見積り依頼フォーム</b><span class="tag t-new">新設</span><i>ToBの受け皿・M-Martの外側</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grp-hd">商品ページ</div>
+  <div class="row">
+    <div class="col">
+      <div class="node lv2"><b>商品詳細</b><i>/products/{handle}</i></div>
+      <div class="kids">
+        <div class="node info"><b>選択肢</b><i>精米度合い × 容量 × 単品/定期</i></div>
+        <div class="node info"><b>この米の説明</b><i>品種の個性・合う料理・産地・農家</i></div>
+        <div class="node info"><b>鮮度の約束</b><i>注文後精米・2日以内発送</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>② 信じてもらう導線</h2>
+  <p class="note">お米は味が写真で伝わらない。「誰が、どう選んだか」で買われる。ここが弱いと価格を上げられない。</p>
+  <div class="row">
+    <div class="node lv3"><b>お米マイスターについて</b><span class="tag t-key">最重要</span><i>夫婦そろって五つ星／目利きとは何か</i></div>
+    <div class="node lv3"><b>鮮度へのこだわり</b><i>注文後精米・色選・等級検査</i></div>
+    <div class="node lv3"><b>佐賀の農家さん</b><span class="tag t-new">新設</span><i>直接仕入れ・顔の見える関係</i></div>
+    <div class="node lv3"><b>お米の選び方ガイド</b><span class="tag t-new">新設</span><i>品種チャート・検索の入口にもなる</i></div>
+    <div class="node lv3"><b>お知らせ／ブログ</b><i>新米・農作業・SNS連動</i></div>
+  </div>
+</section>
+
+<section>
+  <h2>③ 期間限定 ── 在庫を動かす場所</h2>
+  <p class="note">「困っています」の企画はここに置き、<b>トップの世界観とは分ける</b>。応援トーンを店の看板にしてしまうと、ふるさと納税が復活したときに作り直しになる。畳めるように独立させておく。</p>
+  <div class="row">
+    <div class="col">
+      <div class="node lv1"><b>応援企画ページ</b><span class="tag t-tmp">期間限定</span><i>/pages/support</i></div>
+      <div class="kids">
+        <div class="node info"><b>事情の説明</b><i>ふるさと納税の対象外と、農家さんとの約束</i></div>
+        <div class="node info"><b>先着限定の販売枠</b><i>SNSから直接ここへ着地させる</i></div>
+        <div class="node info"><b>残数の表示</b><i>売り切れたら次の商品へ</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>④ 必須ページ</h2>
+  <div class="row">
+    <div class="node info"><b>ショッピングガイド</b><i>送料・支払い・配送</i></div>
+    <div class="node info"><b>よくある質問</b><i>保存方法・精米度合い</i></div>
+    <div class="node info"><b>会社概要</b><i>大塚HD／大塚米穀店</i></div>
+    <div class="node info"><b>特定商取引法</b><i>必須</i></div>
+    <div class="node info"><b>プライバシーポリシー</b><i>必須</i></div>
+    <div class="node info"><b>お問い合わせ</b></div>
+    <div class="node info"><b>マイページ</b><i>注文履歴・定期便の管理</i></div>
+  </div>
+</section>
+
+<section>
+  <h2>設計の要点</h2>
+  <ul class="pl">
+    <li><b>グレードの階段を新設する。</b>いま5kgが全品種4,980円で横並び。マイスターセレクト（上位）／定番／生活応援米の3段にすると、目利きが価格として伝わる。</li>
+    <li><b>定期便を主役に置く。</b>ふるさと納税で6種類も回っている実績がある＝需要は実証済み。モールでは作りにくく、直営ECでこそ効く。</li>
+    <li><b>応援企画は独立させる。</b>SNSからの着地点にしつつ、店の看板には混ぜない。2027年10月に畳める形にしておく。</li>
+    <li><b>業務用に見積りフォームを置く。</b>M-Martを通さない直取引の入口。手数料が乗らないぶん利益が残る。</li>
+    <li><b>お米の選び方ガイドは検索の入口になる。</b>「さがびより 違い」「無洗米 とは」などで拾える＝SEOの主戦場。</li>
+  </ul>
+</section>
+
+<footer>
+  出所：BASE（24商品8カテゴリ）／Yahoo!ショッピング（11カテゴリ）／ふるさとチョイス の実測 2026-07-29<br>
+  ※屋号・価格・カテゴリ名は確定前の案。大塚様の回答を受けて更新します。
+</footer>
+
+</div>
+</body>
+</html>
