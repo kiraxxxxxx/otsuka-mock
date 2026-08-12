@@ -4,407 +4,274 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大塚米穀店 ── トップページ モック（案）</title>
+<title>葉隠れ屋｜佐賀 大塚米穀店 ── トップページ（デザイン案）</title>
+<link rel="stylesheet" href="style.css">
 <style>
-  :root{
-    --paper:#faf8f4;      /* 生成り */
-    --white:#fffefb;
-    --ink:#1c1a17;
-    --ink2:#5c574e;
-    --ink3:#8f887c;
-    --line:#e6e1d6;
-    --line2:#d5cdbd;
-    --green:#3f5c3a;      /* 田の緑（差し色） */
-    --green-l:#7a9470;
-    --gold:#a8843c;       /* 稲穂（上位ラインの色） */
-    --red:#a4453a;        /* 応援企画 */
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
-    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
-  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
-  img,svg{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
+.hero{position:relative;height:540px}
+.hero .im{position:absolute;inset:0}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,248,244,.92) 0%,rgba(250,248,244,.72) 42%,rgba(250,248,244,0) 72%)}
+.hero-copy{position:relative;height:100%;max-width:1140px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;justify-content:center}
+.hero-box{max-width:520px;border-left:3px solid var(--green);padding:6px 0 6px 26px}
+.hero h1{margin:0 0 8px;font-size:33px;line-height:1.5;letter-spacing:.04em;font-weight:500}
+.hero .tag{font-size:13px;color:var(--green);letter-spacing:.1em;margin:0 0 18px}
+.hero .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.hero p{margin:0 0 24px;font-size:13.5px;color:var(--ink2);line-height:2}
+@media(max-width:720px){.hero{height:auto}.hero .veil{background:rgba(250,248,244,.9)}
+  .hero-copy{padding:44px 16px}.hero h1{font-size:24px}.btn{display:block;text-align:center;margin-bottom:9px}}
 
-  /* ===== モック注記バー ===== */
-  .mockbar{background:#1c1a17;color:#faf8f4;font-size:11.5px;padding:7px 16px;text-align:center;letter-spacing:.02em}
-  .mockbar b{color:#e8c87a}
+/* 在庫の帯 */
+.urgent{background:#f5eeea;border-top:1px solid #e4d5cf;border-bottom:1px solid #e4d5cf}
+.ur-in{max-width:1140px;margin:0 auto;padding:0;display:grid;grid-template-columns:.85fr 1.15fr;align-items:stretch}
+.ur-in .im{min-height:300px}
+.ur-in .tx{padding:48px 44px}
+.ur-in .tag{font-size:10.5px;letter-spacing:.16em;color:var(--red);display:block;margin-bottom:11px}
+.ur-in h2{margin:0 0 14px;font-size:24px;letter-spacing:.04em;font-weight:500;line-height:1.6}
+.ur-in p{margin:0 0 22px;font-size:13px;color:var(--ink2);line-height:2}
+@media(max-width:820px){.ur-in{grid-template-columns:1fr}.ur-in .tx{padding:32px 24px}.ur-in .im{min-height:200px}}
 
-  /* ===== 写真プレースホルダ ===== */
-  .ph{position:relative;background:
-      repeating-linear-gradient(135deg,#efeade 0 12px,#eae4d5 12px 24px);
-      display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .ph::after{content:attr(data-note);position:absolute;font-size:11px;color:#9a917f;
-    background:rgba(255,254,251,.86);padding:5px 11px;border-radius:3px;letter-spacing:.03em;
-    max-width:82%;text-align:center;line-height:1.6}
+/* 選び方の入口 */
+.axes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ax{background:var(--white);border:1px solid var(--line);padding:20px 20px 22px;border-top:2px solid var(--line2)}
+.ax:hover{border-top-color:var(--green)}
+.ax h3{margin:0 0 6px;font-size:15px;letter-spacing:.05em;font-weight:500}
+.ax p{margin:0;font-size:12px;color:var(--ink2);line-height:1.85}
+.ax .n{font-size:10px;letter-spacing:.18em;color:var(--ink3);display:block;margin-bottom:8px}
+@media(max-width:900px){.axes{grid-template-columns:repeat(2,1fr)}}
 
-  /* ===== ヘッダ ===== */
-  header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-  .hd-top{max-width:1140px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:22px}
-  .logo{display:flex;align-items:baseline;gap:9px}
-  .logo .mark{font-size:19px;letter-spacing:.14em;font-weight:600}
-  .logo .sub{font-size:10.5px;color:var(--ink3);letter-spacing:.09em}
-  nav.main{margin-left:auto;display:flex;gap:23px;font-size:13px}
-  nav.main a{color:var(--ink2);padding-bottom:2px;border-bottom:1px solid transparent}
-  nav.main a:hover{color:var(--ink);border-color:var(--green)}
-  .hd-icons{display:flex;gap:15px;font-size:13px;color:var(--ink2)}
-  .ribbon{background:var(--green);color:#f4f1e8;font-size:11.5px;text-align:center;padding:6px;letter-spacing:.05em}
-  @media(max-width:820px){nav.main{display:none}}
+/* 3つの約束 */
+.promise .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);max-width:1140px;margin:0 auto}
+.pr3{background:var(--white);padding:38px 30px;text-align:center}
+.pr3 .ico{width:40px;height:40px;margin:0 auto 14px;border:1px solid var(--green-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--green)}
+.pr3 h3{margin:0 0 7px;font-size:15px;letter-spacing:.05em;font-weight:600}
+.pr3 p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.9}
+@media(max-width:820px){.promise .grid{grid-template-columns:1fr}}
 
-  /* ===== ヒーロー ===== */
-  .hero{position:relative;height:520px;background:var(--white)}
-  .hero .ph{position:absolute;inset:0}
-  .hero .ph::after{right:26px;bottom:22px;left:auto;top:auto}
-  .hero-copy{position:relative;height:100%;max-width:1140px;margin:0 auto;padding:0 22px;
-    display:flex;flex-direction:column;justify-content:center}
-  .hero-box{background:rgba(250,248,244,.93);padding:38px 40px;max-width:520px;border-left:3px solid var(--green)}
-  .hero h1{margin:0 0 16px;font-size:31px;line-height:1.55;letter-spacing:.04em;font-weight:500}
-  .hero p{margin:0 0 22px;font-size:13.5px;color:var(--ink2);line-height:2}
-  .badge-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-  .badge{font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--ink2);background:var(--white)}
-  .btn{display:inline-block;background:var(--green);color:#f7f4ec;padding:13px 30px;font-size:14px;letter-spacing:.06em}
-  .btn:hover{background:#35502f}
-  .btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green);margin-left:10px}
-  @media(max-width:720px){
-    .hero{height:auto}
-    .hero-copy{padding:44px 16px}
-    .hero-box{padding:28px 22px;max-width:100%}
-    .hero h1{font-size:24px;margin-bottom:14px}
-    .hero p{font-size:13px;margin-bottom:20px}
-    .btn{display:block;text-align:center}
-    .btn.ghost{margin-left:0;margin-top:10px}
-    .hero .ph::after{display:none}
-  }
+/* 品種 */
+.rice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rc .im{height:160px}
+.rc h4{margin:12px 0 4px;font-size:15px;letter-spacing:.05em;font-weight:500;text-align:center}
+.rc span{font-size:11.5px;color:var(--ink3);display:block;text-align:center;line-height:1.7}
+@media(max-width:820px){.rice-grid{grid-template-columns:repeat(2,1fr)}}
 
-  /* ===== 共通 ===== */
-  section.blk{max-width:1140px;margin:0 auto;padding:66px 22px}
-  .sec-hd{text-align:center;margin-bottom:38px}
-  .sec-hd .en{font-size:10.5px;letter-spacing:.22em;color:var(--green-l);display:block;margin-bottom:9px}
-  .sec-hd h2{margin:0 0 9px;font-size:23px;letter-spacing:.06em;font-weight:500}
-  .sec-hd p{margin:0;font-size:13px;color:var(--ink2)}
+/* 定期便 */
+.teiki{display:grid;grid-template-columns:1.05fr .95fr;background:var(--white);border:1px solid var(--line)}
+.teiki .im{min-height:340px}
+.teiki .txt{padding:46px 42px}
+.teiki .en{font-size:10.5px;letter-spacing:.2em;color:var(--green-l);display:block;margin-bottom:10px}
+.teiki h2{margin:0 0 14px;font-size:24px;letter-spacing:.05em;font-weight:500;line-height:1.6}
+.teiki p{margin:0 0 18px;font-size:13px;color:var(--ink2);line-height:2}
+.teiki ul{margin:0 0 24px;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.teiki li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.teiki li::before{content:"─";color:var(--green-l)}
+@media(max-width:820px){.teiki{grid-template-columns:1fr}.teiki .txt{padding:30px 24px}}
 
-  /* 3つの約束 */
-  .promise{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .promise .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-    max-width:1140px;margin:0 auto}
-  .pr{background:var(--white);padding:40px 30px;text-align:center}
-  .pr .ico{width:42px;height:42px;margin:0 auto 15px;border:1px solid var(--green-l);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--green)}
-  .pr h3{margin:0 0 8px;font-size:15px;letter-spacing:.05em;font-weight:600}
-  .pr p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.9}
-  @media(max-width:820px){.promise .grid{grid-template-columns:1fr}}
+/* マイスター */
+.meister{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--white);border:1px solid var(--line)}
+.meister .ph{min-height:400px}
+.meister .txt{padding:50px 44px}
+.meister .en{font-size:10.5px;letter-spacing:.2em;color:var(--green-l);display:block;margin-bottom:11px}
+.meister h2{margin:0 0 16px;font-size:24px;letter-spacing:.05em;font-weight:500;line-height:1.65}
+.meister p{margin:0 0 14px;font-size:13.5px;color:var(--ink2);line-height:2.1}
+.meister .sign{margin-top:22px;font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:820px){.meister{grid-template-columns:1fr}.meister .txt{padding:32px 24px}.meister .ph{min-height:260px}}
 
-  /* グレードの階段 */
-  .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .grade{background:var(--white);border:1px solid var(--line);position:relative;display:flex;flex-direction:column}
-  .grade .ph{height:190px}
-  .grade .body{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
-  .grade .rank{font-size:10.5px;letter-spacing:.16em;margin-bottom:8px}
-  .grade h3{margin:0 0 9px;font-size:18px;letter-spacing:.05em;font-weight:500}
-  .grade p{margin:0 0 16px;font-size:12.5px;color:var(--ink2);line-height:1.95;flex:1}
-  .price{font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding-top:13px}
-  .price b{font-size:20px;color:var(--ink);font-weight:600;margin-right:3px}
-  .price .kg{font-size:11px;color:var(--ink3);margin-left:7px}
-  .g1{border-top:2px solid var(--gold)} .g1 .rank{color:var(--gold)}
-  .g2{border-top:2px solid var(--green)} .g2 .rank{color:var(--green)}
-  .g3{border-top:2px solid var(--line2)} .g3 .rank{color:var(--ink3)}
-  @media(max-width:820px){.grades{grid-template-columns:1fr}}
-
-  /* 品種 */
-  .rice{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .rice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .rc{text-align:center}
-  .rc .ph{height:150px;border-radius:2px}
-  .rc h4{margin:13px 0 4px;font-size:15px;letter-spacing:.05em;font-weight:500}
-  .rc span{font-size:11.5px;color:var(--ink3)}
-  @media(max-width:820px){.rice-grid{grid-template-columns:repeat(2,1fr)}}
-
-  /* 定期便 */
-  .teiki{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--white);border:1px solid var(--line)}
-  .teiki .ph{min-height:330px}
-  .teiki .txt{padding:48px 44px}
-  .teiki .en{font-size:10.5px;letter-spacing:.2em;color:var(--green-l);display:block;margin-bottom:10px}
-  .teiki h2{margin:0 0 15px;font-size:24px;letter-spacing:.05em;font-weight:500;line-height:1.6}
-  .teiki p{margin:0 0 20px;font-size:13px;color:var(--ink2);line-height:2}
-  .teiki ul{margin:0 0 26px;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
-  .teiki li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:11px}
-  .teiki li::before{content:"─";color:var(--green-l)}
-  @media(max-width:820px){.teiki{grid-template-columns:1fr}.teiki .txt{padding:32px 26px}}
-
-  /* 応援企画 */
-  .support{background:#f5eeea;border-top:1px solid #e4d5cf;border-bottom:1px solid #e4d5cf}
-  .sup-in{max-width:1140px;margin:0 auto;padding:52px 22px;display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center}
-  .sup-in .tag{font-size:10.5px;letter-spacing:.16em;color:var(--red);display:block;margin-bottom:11px}
-  .sup-in h2{margin:0 0 12px;font-size:21px;letter-spacing:.04em;font-weight:500;line-height:1.6}
-  .sup-in p{margin:0;font-size:13px;color:var(--ink2);line-height:2;max-width:640px}
-  .btn.red{background:var(--red);color:#f8f2f0;white-space:nowrap}
-  @media(max-width:820px){.sup-in{grid-template-columns:1fr}}
-
-  /* マイスター */
-  .meister{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--white);border:1px solid var(--line)}
-  .meister .ph{min-height:400px}
-  .meister .txt{padding:52px 46px}
-  .meister .en{font-size:10.5px;letter-spacing:.2em;color:var(--green-l);display:block;margin-bottom:11px}
-  .meister h2{margin:0 0 18px;font-size:24px;letter-spacing:.05em;font-weight:500;line-height:1.65}
-  .meister p{margin:0 0 15px;font-size:13.5px;color:var(--ink2);line-height:2.1}
-  .meister .sign{margin-top:24px;font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding-top:15px}
-  @media(max-width:820px){.meister{grid-template-columns:1fr}.meister .txt{padding:34px 26px}}
-
-  /* 雑穀 */
-  .zakkoku{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .zk{background:var(--white);border:1px solid var(--line)}
-  .zk .ph{height:160px}
-  .zk .t{padding:18px 20px}
-  .zk h4{margin:0 0 5px;font-size:14.5px;font-weight:500;letter-spacing:.04em}
-  .zk p{margin:0;font-size:12px;color:var(--ink2);line-height:1.85}
-  @media(max-width:820px){.zakkoku{grid-template-columns:1fr}}
-
-  /* フッタ */
-  footer.site{background:#28251f;color:#cfc8b9;font-size:12.5px;margin-top:12px}
-  .ft-in{max-width:1140px;margin:0 auto;padding:52px 22px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-  .ft-in h5{margin:0 0 13px;font-size:12px;color:#f0ece1;letter-spacing:.1em;font-weight:600}
-  .ft-in ul{margin:0;padding:0;list-style:none;line-height:2.2}
-  .ft-in a{color:#cfc8b9}
-  .ft-in a:hover{color:#fff}
-  .ft-brand .mark{font-size:17px;letter-spacing:.14em;color:#f5f2e9;margin-bottom:10px}
-  .ft-brand p{margin:0;font-size:11.5px;line-height:2;color:#a49d8f}
-  .ft-btm{border-top:1px solid #3b372f;padding:15px 22px;text-align:center;font-size:11px;color:#8a8377}
-  @media(max-width:820px){.ft-in{grid-template-columns:1fr 1fr}}
-
-  .cap{max-width:1140px;margin:0 auto;padding:0 22px 46px}
-  .cap .box{border:1px dashed var(--line2);border-radius:8px;padding:20px 22px;background:var(--white)}
-  .cap h3{margin:0 0 10px;font-size:13px;letter-spacing:.05em}
-  .cap ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--ink2);line-height:1.95}
-  .cap b{color:var(--ink)}
+/* その他 */
+.other{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ot{background:var(--white);border:1px solid var(--line)}
+.ot .im{height:170px}
+.ot .t{padding:17px 19px}
+.ot h4{margin:0 0 5px;font-size:14.5px;font-weight:500;letter-spacing:.04em}
+.ot p{margin:0;font-size:12px;color:var(--ink2);line-height:1.85}
+@media(max-width:820px){.other{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<div class="mockbar">これは<b>デザイン案</b>です ／ 写真の位置は縞模様で示しています ／ 店名・価格・文言はすべて仮置き（2026-07-29）</div>
-
+<div class="mockbar">これは<b>デザイン案</b>です ／ 写真は<b>すべてAIで生成した仮のイメージ</b>（実際の商品・産地ではありません） ／ 店名・価格・文言も仮置き ／ <a href="index.html">案内ページへ戻る</a></div>
 <header class="site">
   <div class="ribbon">ご注文をいただいてから精米します ── 精米後2日以内に発送</div>
   <div class="hd-top">
-    <div class="logo">
-      <span class="mark mincho">大塚米穀店</span>
-      <span class="sub">佐賀・みやき町</span>
-    </div>
+    <a class="logo" href="top.html">
+      <span class="mark mincho">葉隠れ屋</span>
+      <span class="sub">佐賀 大塚米穀店</span>
+    </a>
     <nav class="main">
-      <a href="#">お米を選ぶ</a>
-      <a href="#">定期便</a>
-      <a href="#">雑穀・米粉</a>
-      <a href="#">業務用</a>
-      <a href="#">お米マイスターについて</a>
-      <a href="#">お米の選び方</a>
+      <a href="list.html">お米を選ぶ</a>
+      <a href="sale.html" class="hot">お買い得・訳あり</a>
+      <a href="subscription.html">定期便</a>
+      <a href="business.html">業務用・ギフト</a>
+      <a href="guide.html">お米のこと</a>
+      <a href="about.html">私たちについて</a>
     </nav>
     <div class="hd-icons"><span>検索</span><span>カート</span></div>
   </div>
 </header>
 
 <div class="hero">
-  <div class="ph" data-note="主役写真：炊きたてのご飯 or 佐賀の田んぼ（横長・2000px以上）"></div>
+  <div class="im" style="background-image:url(assets/hero_field.jpg)"></div>
+  <div class="veil"></div>
   <div class="hero-copy">
     <div class="hero-box">
       <h1 class="mincho">お米は、<br>選ぶ人で決まる。</h1>
+      <p class="tag mincho">注文を受けてから、精米します。</p>
       <div class="badge-row">
-        <span class="badge">夫婦そろって 五つ星お米マイスター</span>
+        <span class="badge g">佐賀県唯一の五ツ星お米マイスター</span>
         <span class="badge">農産物検査員</span>
-        <span class="badge">佐賀県産</span>
+        <span class="badge">昭和三十年創業</span>
       </div>
       <p>提携農家から直接仕入れ、等級を検査し、色を選り分け、<br>
       ご注文をいただいてから精米してお届けします。</p>
-      <a href="#" class="btn">お米を選ぶ</a>
-      <a href="#" class="btn ghost">定期便を見る</a>
+      <a href="list.html" class="btn">お米を選ぶ</a>
+      <a href="guide.html" class="btn ghost">選び方から見る</a>
     </div>
   </div>
 </div>
 
-<div class="promise">
-  <div class="grid">
-    <div class="pr">
-      <div class="ico">目</div>
-      <h3>目利き</h3>
-      <p>夫婦そろって五つ星お米マイスター。<br>農産物検査員でもあります。</p>
-    </div>
-    <div class="pr">
-      <div class="ico">米</div>
-      <h3>注文後に精米</h3>
-      <p>精米した瞬間から味は落ちていきます。<br>だから、ご注文をいただいてから。</p>
-    </div>
-    <div class="pr">
-      <div class="ico">田</div>
-      <h3>農家から直接</h3>
-      <p>佐賀の提携農家から直接仕入れ。<br>どの田んぼの米かが分かります。</p>
+<div class="urgent">
+  <div class="ur-in">
+    <div class="im" style="background-image:url(assets/warehouse.jpg)"></div>
+    <div class="tx">
+      <span class="tag">期間限定のお願い</span>
+      <h2 class="mincho">この秋、行き先を探している<br>お米があります。</h2>
+      <p>ふるさと納税の対象から町が外れ、農家さんと約束して仕入れたお米が蔵に残っています。品質はいつもと同じ、私たちが検査して選んだ米です。数量限定でお分けしますので、よろしければお手にとってください。</p>
+      <a href="sale.html" class="btn red">お買い得・訳ありを見る</a>
     </div>
   </div>
 </div>
 
 <section class="blk">
   <div class="sec-hd">
-    <span class="en">GRADE</span>
-    <h2 class="mincho">三つの選び方</h2>
-    <p>毎日のごはんか、特別な一膳か。用途で選べるように、三段に分けました。</p>
+    <span class="en">HOW TO CHOOSE</span>
+    <h2 class="mincho">お米を選ぶ</h2>
+    <p>「どれも同じに見える」を無くしたい。八つの入口から選べます。</p>
   </div>
-  <div class="grades">
-    <div class="grade g1">
-      <div class="ph" data-note="上位ライン：木箱・和紙・引き締まった構図"></div>
-      <div class="body">
-        <div class="rank">MEISTER SELECT</div>
-        <h3 class="mincho">マイスターセレクト</h3>
-        <p>その年いちばんの田から、マイスターが選んだ一等米。特別な日や、贈りものに。</p>
-        <div class="price"><b>5,980円</b>／5kg<span class="kg">1,196円/kg</span></div>
-      </div>
-    </div>
-    <div class="grade g2">
-      <div class="ph" data-note="定番：日常の食卓・湯気"></div>
-      <div class="body">
-        <div class="rank">STANDARD</div>
-        <h3 class="mincho">お米マイスター厳選米</h3>
-        <p>さがびより、夢しずく、棚田のコシヒカリ。品種の個性で選べる定番です。</p>
-        <div class="price"><b>4,980円</b>／5kg<span class="kg">996円/kg</span></div>
-      </div>
-    </div>
-    <div class="grade g3">
-      <div class="ph" data-note="普段づかい：大盛りのごはん・家族"></div>
-      <div class="body">
-        <div class="rank">EVERYDAY</div>
-        <h3 class="mincho">生活応援米</h3>
-        <p>マイスターが配合したブレンド米。毎日たっぷり食べるご家庭に。</p>
-        <div class="price"><b>3,980円</b>／5kg<span class="kg">796円/kg</span></div>
-      </div>
-    </div>
+  <div class="axes">
+    <a class="ax" href="list.html"><span class="n">01</span><h3 class="mincho">品種で選ぶ</h3><p>さがびより、夢しずく、ヒノヒカリ、棚田のコシヒカリ。</p></a>
+    <a class="ax" href="guide.html"><span class="n">02</span><h3 class="mincho">味・食感で選ぶ</h3><p>さっぱり／もっちり／バランス。四つの物差しで見比べられます。</p></a>
+    <a class="ax" href="list.html"><span class="n">03</span><h3 class="mincho">精米度合いで選ぶ</h3><p>白米・無洗米・玄米・五分づき・七分づき。</p></a>
+    <a class="ax" href="list.html"><span class="n">04</span><h3 class="mincho">等級で選ぶ</h3><p>特A、一等米。検査員が自分の目で確かめています。</p></a>
+    <a class="ax" href="list.html"><span class="n">05</span><h3 class="mincho">容量で選ぶ</h3><p>3kg・5kg・10kg・20kg。ご家族の人数に合わせて。</p></a>
+    <a class="ax" href="list.html"><span class="n">06</span><h3 class="mincho">価格で選ぶ</h3><p>3,000円台から。予算から探すこともできます。</p></a>
+    <a class="ax" href="about.html"><span class="n">07</span><h3 class="mincho">生産者で選ぶ</h3><p>どの田んぼの、どなたが作ったお米か。<span style="color:#a4453a">（準備中）</span></p></a>
+    <a class="ax" href="list.html"><span class="n">08</span><h3 class="mincho">栽培方法で選ぶ</h3><p>農薬をなるべく使わない農家を優先しています。<span style="color:#a4453a">（準備中）</span></p></a>
   </div>
 </section>
 
-<div class="rice">
+<div class="band promise">
+  <div class="grid">
+    <div class="pr3"><div class="ico">目</div><h3>目利き</h3><p>佐賀県唯一の五ツ星お米マイスター。<br>農産物検査員でもあります。</p></div>
+    <div class="pr3"><div class="ico">米</div><h3>注文後に精米</h3><p>精米した瞬間から味は落ちていきます。<br>だから、ご注文をいただいてから。</p></div>
+    <div class="pr3"><div class="ico">田</div><h3>農家から直接</h3><p>佐賀の提携農家から直接仕入れ。<br>どの田んぼの米かが分かります。</p></div>
+  </div>
+</div>
+
+<section class="blk">
+  <div class="sec-hd">
+    <span class="en">VARIETY</span>
+    <h2 class="mincho">品種で選ぶ</h2>
+    <p>同じ佐賀の米でも、粒の張りも、粘りも、冷めたときの表情も違います。</p>
+  </div>
+  <div class="rice-grid">
+    <a class="rc" href="product.html"><div class="im" style="background-image:url(assets/var_saga.jpg)"></div><h4 class="mincho">さがびより</h4><span>16年連続 特A ／ 粒が大きく、冷めても旨い</span></a>
+    <a class="rc" href="product.html"><div class="im" style="background-image:url(assets/var_yume.jpg)"></div><h4 class="mincho">夢しずく</h4><span>やわらかく、あっさり ／ 和食に</span></a>
+    <a class="rc" href="product.html"><div class="im" style="background-image:url(assets/var_koshi.jpg)"></div><h4 class="mincho">棚田のコシヒカリ</h4><span>棚田育ち ／ 香りと粘り</span></a>
+    <a class="rc" href="product.html"><div class="im" style="background-image:url(assets/var_hino.jpg)"></div><h4 class="mincho">ヒノヒカリ</h4><span>ほどよい粘り ／ 毎日の一膳に</span></a>
+  </div>
+</section>
+
+<div class="band">
   <section class="blk">
-    <div class="sec-hd">
-      <span class="en">VARIETY</span>
-      <h2 class="mincho">品種で選ぶ</h2>
-      <p>同じ佐賀の米でも、粒の張りも、粘りも、冷めたときの表情も違います。</p>
-    </div>
-    <div class="rice-grid">
-      <div class="rc"><div class="ph" data-note="さがびより"></div><h4 class="mincho">さがびより</h4><span>16年連続 特A ／ 粒が大きく、冷めても旨い</span></div>
-      <div class="rc"><div class="ph" data-note="夢しずく"></div><h4 class="mincho">夢しずく</h4><span>やわらかく、あっさり ／ 和食に</span></div>
-      <div class="rc"><div class="ph" data-note="棚田のコシヒカリ"></div><h4 class="mincho">コシヒカリ</h4><span>棚田育ち ／ 香りと粘り</span></div>
-      <div class="rc"><div class="ph" data-note="ヒノヒカリ"></div><h4 class="mincho">ヒノヒカリ</h4><span>ほどよい粘り ／ 毎日の一膳に</span></div>
+    <div class="teiki">
+      <div class="im" style="background-image:url(assets/delivery.jpg)"></div>
+      <div class="txt">
+        <span class="en">SUBSCRIPTION</span>
+        <h2 class="mincho">お米が切れる前に、<br>精米したてが届く。</h2>
+        <p>買いに行く手間も、重い袋を運ぶ必要もありません。ご家庭の食べる速さに合わせて、周期をお選びいただけます。</p>
+        <ul>
+          <li>毎月／隔月／3ヶ月ごと から選べます</li>
+          <li>品種の変更・お休み・解約はいつでも</li>
+          <li>マイスターおまかせ便なら、その月いちばんの米が届きます</li>
+        </ul>
+        <a href="subscription.html" class="btn">定期便を見る</a>
+      </div>
     </div>
   </section>
 </div>
 
 <section class="blk">
-  <div class="teiki">
-    <div class="ph" data-note="定期便：玄関先に届いた米袋 or 台所の米びつ"></div>
-    <div class="txt">
-      <span class="en">SUBSCRIPTION</span>
-      <h2 class="mincho">お米が切れる前に、<br>精米したてが届く。</h2>
-      <p>買いに行く手間も、重い袋を運ぶ必要もありません。ご家庭の食べる速さに合わせて、周期をお選びいただけます。</p>
-      <ul>
-        <li>毎月／隔月／3ヶ月ごと から選べます</li>
-        <li>品種の変更・お休み・解約はいつでも</li>
-        <li>初回はお試し3回コースから</li>
-      </ul>
-      <a href="#" class="btn">定期便を見る</a>
-    </div>
-  </div>
-</section>
-
-<div class="support">
-  <div class="sup-in">
-    <div>
-      <span class="tag">期間限定のお願い</span>
-      <h2 class="mincho">この秋、行き先を探しているお米があります。</h2>
-      <p>ふるさと納税の対象から町が外れ、農家さんと約束して仕入れたお米が蔵に残っています。品質はいつもと同じ、私たちが検査して選んだ米です。数量限定でお分けしますので、よろしければお手にとってください。</p>
-    </div>
-    <a href="#" class="btn red">限定販売を見る</a>
-  </div>
-</div>
-
-<section class="blk">
   <div class="meister">
-    <div class="ph" data-note="ご夫婦の写真（作業風景・自然光／このページで最も重要な1枚）"></div>
+    <div class="ph" data-note="★ご夫婦の写真（実写・撮影待ち）／このサイトで最も重要な1枚"></div>
     <div class="txt">
       <span class="en">MEISTER</span>
-      <h2 class="mincho">米を見る目を、<br>二人で持っています。</h2>
-      <p>五つ星お米マイスターは、米の品種特性から精米技術、食味までを学んだ者に与えられる資格です。うちは夫婦そろって、その資格を持っています。</p>
-      <p>さらに農産物検査員として、等級を自分たちの目で確かめます。仕入れて、検査して、選り分けて、精米して、袋に詰めるまで。すべて自分たちの手の内にあります。</p>
+      <h2 class="mincho">米を見る目を、<br>持っています。</h2>
+      <p>五ツ星お米マイスターは、米の品種特性から精米技術、食味までを学んだ者に与えられる資格です。佐賀県では、うちだけが持っています。</p>
+      <p>さらに農産物検査員として、等級を自分の目で確かめます。仕入れて、検査して、選り分けて、精米して、袋に詰めるまで。すべて自分たちの手の内にあります。</p>
       <p>だから「この米はこう炊いてください」と、責任を持って言えるのです。</p>
-      <div class="sign">大塚米穀店 ／ 佐賀県三養基郡みやき町</div>
+      <div class="sign">葉隠れ屋 ／ 佐賀 大塚米穀店 ／ 昭和三十年、精米所から</div>
     </div>
   </div>
 </section>
 
-<div class="rice">
+<div class="band">
   <section class="blk">
     <div class="sec-hd">
       <span class="en">OTHERS</span>
       <h2 class="mincho">お米のほかに</h2>
       <p>佐賀の畑からは、米以外のものも届きます。</p>
     </div>
-    <div class="zakkoku">
-      <div class="zk"><div class="ph" data-note="雑穀（ガラス瓶に小分け）"></div><div class="t"><h4 class="mincho">佐賀県産 雑穀</h4><p>もち麦、押麦、赤米。いつものごはんに混ぜるだけで。</p></div></div>
-      <div class="zk"><div class="ph" data-note="米粉（粉の質感・手元）"></div><div class="t"><h4 class="mincho">米粉</h4><p>佐賀県産米100%。パンやお菓子、揚げ物の衣にも。</p></div></div>
-      <div class="zk"><div class="ph" data-note="業務用（20kg袋・厨房）"></div><div class="t"><h4 class="mincho">業務用のお米</h4><p>飲食店・給食施設の方へ。10kg・20kgでお届けします。</p></div></div>
+    <div class="other">
+      <a class="ot" href="list.html"><div class="im" style="background-image:url(assets/zakkoku.jpg)"></div><div class="t"><h4 class="mincho">佐賀県産 雑穀</h4><p>もち麦、押麦、赤米。いつものごはんに混ぜるだけで。</p></div></a>
+      <a class="ot" href="list.html"><div class="im" style="background-image:url(assets/grain_white.jpg)"></div><div class="t"><h4 class="mincho">米粉</h4><p>佐賀県産米100%。パンやお菓子、揚げ物の衣にも。</p></div></a>
+      <a class="ot" href="business.html"><div class="im" style="background-image:url(assets/pkg_standard.jpg)"></div><div class="t"><h4 class="mincho">業務用のお米</h4><p>飲食店・給食施設の方へ。10kg・20kgでお届けします。</p></div></a>
     </div>
   </section>
+</div>
+
+<div class="cap" style="padding-top:34px">
+  <div class="box">
+    <h3>このページで提案していること</h3>
+    <ul>
+      <li><b>屋号を「葉隠れ屋」に立て、「佐賀 大塚米穀店」を添えました。</b>県内に同名の米穀店が複数あるため、葉隠れ屋のほうが識別できます。愛着のあるお名前でもあると伺いました。</li>
+      <li><b>「お買い得・訳あり」をトップの2番目に、独立した帯で置きました。</b>いまいちばん動かしたいのはここです。世界観の帯とは色を分けているので、ふるさと納税が戻ったら<b>この帯だけ外せます</b>。</li>
+      <li><b>「選ぶ入口」を八つ並べました。</b>お米は見た目で差が分かりません。入口を増やすほど、お客様が自分で選べるようになります。<b>生産者・栽培方法は準備中と明示</b>し、素材が揃った日に開通させます。</li>
+      <li><b>「佐賀県唯一の五ツ星お米マイスター」を一等地に置きました。</b>Instagramのプロフィールで既にお使いの表現なので、そのまま持ってきています。</li>
+      <li><b>ご夫婦の写真だけは、あえて空けています。</b>ここは生成画像で埋めるべきではない場所です。撮影のご相談をさせてください。</li>
+    </ul>
+  </div>
 </div>
 
 <footer class="site">
   <div class="ft-in">
     <div class="ft-brand">
-      <div class="mark mincho">大塚米穀店</div>
-      <p>株式会社大塚HD<br>
+      <div class="mark mincho">葉隠れ屋</div>
+      <p>佐賀 大塚米穀店／株式会社大塚HD<br>
       〒849-0113 佐賀県三養基郡みやき町東尾2313-3<br>
       TEL 0942-89-2227／FAX 0942-89-5258<br>
-      営業時間 9:00〜17:00（土日祝休）</p>
+      営業時間 9:00〜17:00（土日祝休）<br>
+      昭和三十年、精米所から。</p>
     </div>
-    <div>
-      <h5>お米を選ぶ</h5>
-      <ul>
-        <li><a href="#">マイスターセレクト</a></li>
-        <li><a href="#">厳選米</a></li>
-        <li><a href="#">生活応援米</a></li>
-        <li><a href="#">定期便</a></li>
-        <li><a href="#">業務用</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>知る</h5>
-      <ul>
-        <li><a href="#">お米マイスターについて</a></li>
-        <li><a href="#">鮮度へのこだわり</a></li>
-        <li><a href="#">佐賀の農家さん</a></li>
-        <li><a href="#">お米の選び方</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>ご利用案内</h5>
-      <ul>
-        <li><a href="#">送料・お支払い</a></li>
-        <li><a href="#">よくある質問</a></li>
-        <li><a href="#">特定商取引法に基づく表記</a></li>
-        <li><a href="#">プライバシーポリシー</a></li>
-        <li><a href="#">お問い合わせ</a></li>
-      </ul>
-    </div>
+    <div><h5>お米を選ぶ</h5><ul>
+      <li><a href="list.html">品種で選ぶ</a></li>
+      <li><a href="list.html">味・食感で選ぶ</a></li>
+      <li><a href="list.html">精米度合いで選ぶ</a></li>
+      <li><a href="list.html">等級で選ぶ</a></li>
+      <li><a href="subscription.html">定期便</a></li>
+    </ul></div>
+    <div><h5>知る</h5><ul>
+      <li><a href="guide.html">お米の選び方マップ</a></li>
+      <li><a href="guide.html">おいしい炊き方</a></li>
+      <li><a href="guide.html">精米度合いの違い</a></li>
+      <li><a href="about.html">五つ星お米マイスター</a></li>
+      <li><a href="about.html">提携農家のご紹介</a></li>
+    </ul></div>
+    <div><h5>ご利用案内</h5><ul>
+      <li><a href="#">送料・お支払い</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">特定商取引法に基づく表記</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul></div>
   </div>
-  <div class="ft-btm">© 大塚米穀店 / 株式会社大塚HD</div>
+  <div class="ft-btm">© 葉隠れ屋 ／ 佐賀 大塚米穀店（株式会社大塚HD）</div>
 </footer>
-
-<div class="cap" style="padding-top:30px">
-  <div class="box">
-    <h3>この案で提案していること</h3>
-    <ul>
-      <li><b>価格に三段の階段をつけた。</b>いま5kgが全品種4,980円で横並び。上に「マイスターセレクト」（5,980円）、下に「生活応援米」（3,980円）を置くと、目利きが値段として伝わります。※価格は仮です。</li>
-      <li><b>最初の一文を「お米は、選ぶ人で決まる。」にした。</b>米そのものの自慢ではなく、選ぶ人＝マイスターを主役に。ここが他店と最も差がつくところなので。</li>
-      <li><b>注文後精米を、いちばん上の帯に出した。</b>スーパーの米と決定的に違う点なのに、今は目立っていません。</li>
-      <li><b>応援企画は独立した帯に分けた。</b>色も変えて、本体の世界観と混ぜていません。ふるさと納税が戻ったら、この帯だけ外せます。</li>
-      <li><b>定期便を1セクション使って見せた。</b>ふるさと納税で6種類回っている実績があるので、需要は実証済みと考えました。</li>
-      <li><b>写真が全体の8割を決めます。</b>特に「ご夫婦の写真」は最重要。撮影のご相談をさせてください。</li>
-    </ul>
-  </div>
-</div>
-
 </body>
 </html>

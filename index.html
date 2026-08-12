@@ -1,65 +1,62 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大塚HD 直営EC デザイン案（2026-07-29）</title>
-<style>
-  :root{--paper:#faf8f4;--white:#fffefb;--ink:#1c1a17;--ink2:#5c574e;--ink3:#8f887c;
-    --line:#e6e1d6;--line2:#d5cdbd;--green:#3f5c3a}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.85}
-  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:840px;margin:0 auto;padding:56px 22px 70px}
-  .note{background:#1c1a17;color:#faf8f4;font-size:11.5px;padding:8px 16px;text-align:center}
-  .note b{color:#e8c87a}
-  h1{font-size:25px;letter-spacing:.05em;font-weight:500;margin:0 0 10px}
-  .lead{font-size:13.5px;color:var(--ink2);margin:0 0 40px;line-height:2}
-  .card{display:block;background:var(--white);border:1px solid var(--line);padding:26px 28px;margin-bottom:15px;
-    transition:.15s;border-left:3px solid var(--line2)}
-  .card:hover{border-left-color:var(--green);transform:translateX(2px)}
-  .card .no{font-size:10.5px;letter-spacing:.18em;color:var(--ink3);display:block;margin-bottom:7px}
-  .card h2{font-size:19px;letter-spacing:.05em;font-weight:500;margin:0 0 8px}
-  .card p{font-size:13px;color:var(--ink2);margin:0;line-height:1.95}
-  .card .go{font-size:12px;color:var(--green);margin-top:13px;display:block}
-  .foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
-</style>
-</head>
-<body>
-<div class="note">これは<b>デザイン案</b>です ／ 店名・価格・文言はすべて仮置き ／ 写真は縞模様の位置に入ります</div>
+<title>大塚HD 直営EC デザイン案 v2（2026-08-12）</title>
+<link rel="stylesheet" href="style.css"><style>
+body{background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto;padding:52px 22px 70px}
+h1{font-size:26px;letter-spacing:.05em;font-weight:500;margin:0 0 10px}
+.lead{font-size:13.5px;color:var(--ink2);margin:0 0 14px;line-height:2}
+.warn{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);padding:16px 20px;font-size:12.5px;color:var(--ink2);line-height:1.95;margin:0 0 34px}
+.warn b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c{display:block;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--line2);padding:22px 24px;transition:.15s}
+.c:hover{border-left-color:var(--green);transform:translateX(2px)}
+.c .no{font-size:10.5px;letter-spacing:.18em;color:var(--ink3);display:block;margin-bottom:6px}
+.c h2{font-size:17px;letter-spacing:.05em;font-weight:500;margin:0 0 7px}
+.c p{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.95}
+.c .go{font-size:12px;color:var(--green);margin-top:11px;display:block}
+.c.big{grid-column:span 2;border-left-color:var(--red)}
+.c.big:hover{border-left-color:var(--red)}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.c.big{grid-column:span 1}}
+</style></head><body>
+<div class="mockbar">これは<b>デザイン案</b>です ／ 写真は<b>すべてAIで生成した仮のイメージ</b>です ／ 店名・価格・文言も仮置き（2026-08-12）</div>
+
 <div class="wrap">
-  <h1 class="mincho">大塚HD 直営EC ── デザイン案</h1>
-  <p class="lead">2026年7月29日 ／ 現在のBASE・Yahoo!ショッピングの構成を拝見したうえで作成しました。<br>
-  ご意見をいただきながら、かたちにしていければと思います。</p>
+  <h1 class="mincho">直営EC ── デザイン案 v2</h1>
+  <p class="lead">2026年8月12日 ／ 7月29日にお見せした案を、8月4日・8月10日の打ち合わせで伺った内容で組み直しました。<br>
+  下層ページまで一通り作っています。ご意見をいただきながら、かたちにしていければと思います。</p>
+  <div class="warn">
+    <b>写真について。</b>このデザイン案に入っている写真は、<b>すべてAIで生成した仮のイメージ</b>です。実際の商品・田んぼ・お店ではありません。
+    雰囲気を掴んでいただくために置いています。<br>
+    ただし<b>ご夫婦のお写真と、農家さんのお写真の2か所だけは、あえて空欄</b>にしてあります。ここは生成画像で埋めるべきではない場所だと考えています。撮影のご相談をさせてください。
+  </div>
 
-  <a class="card" href="top.html">
-    <span class="no">01</span>
-    <h2 class="mincho">トップページ</h2>
-    <p>お店の顔になるページです。「注文を受けてから精米する」ことと、ご夫婦そろって五つ星お米マイスターであることを、いちばん先に伝わる位置に置いています。</p>
-    <span class="go">開く →</span>
-  </a>
-
-  <a class="card" href="product.html">
-    <span class="no">02</span>
-    <h2 class="mincho">商品ページ（さがびより）</h2>
-    <p>精米度合いと容量を1つのページで選べるようにしました。単品と定期便も同じ画面で比べられます。お米が届くまでの5つの工程も載せています。</p>
-    <span class="go">開く →</span>
-  </a>
-
-  <a class="card" href="sitemap.html">
-    <span class="no">03</span>
-    <h2 class="mincho">サイト全体の構成案</h2>
-    <p>どんなページを作るかの一覧です。品種で選ぶ・グレードで選ぶ・定期便・業務用など、お客様がたどる道筋を整理しました。</p>
-    <span class="go">開く →</span>
-  </a>
+  <div class="grid">
+    <a class="c" href="top.html"><span class="no">01</span><h2 class="mincho">トップページ</h2>
+      <p>お店の顔になるページです。「注文を受けてから精米する」ことと、五ツ星お米マイスターであることを、いちばん先に伝わる位置に置いています。</p><span class="go">開く →</span></a>
+    <a class="c big" href="sale.html"><span class="no">02　★今回いちばん見ていただきたいページ</span><h2 class="mincho">お買い得・訳あり</h2>
+      <p>蔵に残っているお米の受け皿です。安さで押すのではなく、事情をお話ししてお願いする立て付けにしました。ふるさと納税が戻ったら、このページごと外せる作りにしています。</p><span class="go">開く →</span></a>
+    <a class="c" href="list.html"><span class="no">03</span><h2 class="mincho">お米を選ぶ（一覧）</h2>
+      <p>品種・味・精米度合い・容量・価格・等級から絞り込めます。左の絞り込みが、そのままカテゴリになります。</p><span class="go">開く →</span></a>
+    <a class="c" href="product.html"><span class="no">04</span><h2 class="mincho">商品ページ（さがびより）</h2>
+      <p>精米度合いと容量を1ページで選べます。食味を数字と言葉の両方で出し、単品と定期便を並べて比べられるようにしました。</p><span class="go">開く →</span></a>
+    <a class="c" href="guide.html"><span class="no">05</span><h2 class="mincho">お米の選び方</h2>
+      <p>味と食感のマップ、四つの物差し、精米度合いの違い、炊き方。検索から人が入ってくる入口になります。同梱チラシにも転用できます。</p><span class="go">開く →</span></a>
+    <a class="c" href="subscription.html"><span class="no">06</span><h2 class="mincho">定期便</h2>
+      <p>三つのはじめ方と、「どれくらいの量が要るか」の目安表。定期便で迷うのは価格ではなく量と頻度なので、そこを決められるようにしました。</p><span class="go">開く →</span></a>
+    <a class="c" href="business.html"><span class="no">07</span><h2 class="mincho">業務用・ギフト</h2>
+      <p>飲食店・給食施設の方への入口です。寿司用を独立させました。ギフトはのし・名入れまで。</p><span class="go">開く →</span></a>
+    <a class="c" href="about.html"><span class="no">08</span><h2 class="mincho">私たちについて</h2>
+      <p>五ツ星お米マイスターと農産物検査員のこと、提携農家さんのこと、昭和三十年からの歩み。</p><span class="go">開く →</span></a>
+  </div>
 
   <div class="foot">
-    株式会社大塚HD 様 ／ 制作：吉橋（Meguriwa support）<br>
-    ※このページは検索エンジンには表示されない設定にしています。関係者のみの共有用です。
+    ※ 店名・価格・文言・写真はすべて仮置きです。<br>
+    ※ 各ページのいちばん下に「このページで提案していること」を書いています。そこだけ読んでいただいても意図が分かるようにしました。<br>
+    ※ このページは検索エンジンには表示されない設定です。関係者のみの共有用です。<br><br>
+    株式会社大塚HD 様 ／ 制作：吉橋（MEGURIWA support）／ 2026年8月12日
   </div>
 </div>
-</body>
-</html>
+</body></html>

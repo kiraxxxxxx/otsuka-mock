@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期便｜葉隠れ屋（デザイン案）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{position:relative;height:320px}
+.phero .im{position:absolute;inset:0}
+.phero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,248,244,.95) 0%,rgba(250,248,244,.62) 52%,rgba(250,248,244,.08) 100%)}
+.phero .tx{position:relative;max-width:1140px;margin:0 auto;padding:0 22px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.phero .en{font-size:10.5px;letter-spacing:.22em;color:var(--green-l);margin-bottom:10px}
+.phero h1{margin:0 0 12px;font-size:29px;letter-spacing:.05em;font-weight:500;line-height:1.5}
+.phero p{margin:0;font-size:13.5px;color:var(--ink2);max-width:520px;line-height:2}
+@media(max-width:720px){.phero{height:auto;padding:40px 0}.phero .veil{background:rgba(250,248,244,.9)}.phero h1{font-size:23px}}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bx{background:var(--white);border:1px solid var(--line);padding:26px 28px}
+.bx h4{margin:0 0 9px;font-size:15px;letter-spacing:.05em;font-weight:500;color:var(--green)}
+.bx h3{margin:0 0 10px;font-size:18px;letter-spacing:.05em;font-weight:500}
+.bx p{margin:0 0 11px;font-size:13px;color:var(--ink2);line-height:2}
+.bx p:last-child{margin-bottom:0}
+.bx .im{height:170px;margin:-26px -28px 20px}
+@media(max-width:820px){.two,.three{grid-template-columns:1fr}}
+table.t{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border:1px solid var(--line)}
+table.t th,table.t td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+table.t th{background:#f3f0e8;font-size:12px;letter-spacing:.05em;font-weight:600;width:180px;color:var(--ink2)}
+table.t td{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="mockbar">これは<b>デザイン案</b>です ／ 写真は<b>すべてAIで生成した仮のイメージ</b>（実際の商品・産地ではありません） ／ 店名・価格・文言も仮置き ／ <a href="index.html">案内ページへ戻る</a></div>
+<header class="site">
+  <div class="ribbon">ご注文をいただいてから精米します ── 精米後2日以内に発送</div>
+  <div class="hd-top">
+    <a class="logo" href="top.html">
+      <span class="mark mincho">葉隠れ屋</span>
+      <span class="sub">佐賀 大塚米穀店</span>
+    </a>
+    <nav class="main">
+      <a href="list.html">お米を選ぶ</a>
+      <a href="sale.html" class="hot">お買い得・訳あり</a>
+      <a href="subscription.html" class="on">定期便</a>
+      <a href="business.html">業務用・ギフト</a>
+      <a href="guide.html">お米のこと</a>
+      <a href="about.html">私たちについて</a>
+    </nav>
+    <div class="hd-icons"><span>検索</span><span>カート</span></div>
+  </div>
+</header>
+
+<div class="crumb"><a href="top.html">ホーム</a> ／ 定期便</div>
+<div class="phero">
+  <div class="im" style="background-image:url(assets/delivery.jpg)"></div><div class="veil"></div>
+  <div class="tx">
+    <div class="en">SUBSCRIPTION</div>
+    <h1 class="mincho">お米が切れる前に、<br>精米したてが届く。</h1>
+    <p>お米は生鮮品です。買い置きより、食べる分だけ届くほうがおいしい。重い袋を運ぶ手間もなくなります。</p>
+  </div>
+</div>
+
+<section class="blk">
+  <div class="sec-hd"><span class="en">PLAN</span><h2 class="mincho">三つのはじめ方</h2>
+  <p>どれもお休み・品種の変更・解約はいつでもできます。</p></div>
+  <div class="three">
+    <div class="bx"><div class="im" style="background-image:url(assets/hero_bowl.jpg)"></div>
+      <h3 class="mincho">品種を決めて続ける</h3>
+      <p>お気に入りの品種を、決まった量で。いちばん分かりやすい形です。</p>
+      <p style="font-size:12px;color:var(--ink3)">さがびより 白米5kg／月<br><b style="color:var(--ink);font-size:19px">4,730円</b>／回（5%OFF）</p>
+      <a href="#" class="btn sm" style="margin-top:6px">この形ではじめる</a></div>
+    <div class="bx"><div class="im" style="background-image:url(assets/guide_map.jpg)"></div>
+      <h3 class="mincho">マイスターおまかせ便</h3>
+      <p>その月にいちばん良かった米を、私たちが選んでお送りします。毎月、違う品種が届きます。</p>
+      <p style="font-size:12px;color:var(--ink3)">おまかせ 白米5kg／月<br><b style="color:var(--ink);font-size:19px">4,730円</b>／回（5%OFF）</p>
+      <a href="#" class="btn sm" style="margin-top:6px">この形ではじめる</a></div>
+    <div class="bx"><div class="im" style="background-image:url(assets/pkg_everyday.jpg)"></div>
+      <h3 class="mincho">たっぷり届く生活応援便</h3>
+      <p>ブレンド米を10kgずつ。いちばん安く、切らす心配もありません。</p>
+      <p style="font-size:12px;color:var(--ink3)">生活応援米 白米10kg／月<br><b style="color:var(--ink);font-size:19px">6,270円</b>／回（10%OFF）</p>
+      <a href="#" class="btn sm" style="margin-top:6px">この形ではじめる</a></div>
+  </div>
+</section>
+
+<div class="band">
+  <section class="blk">
+    <div class="sec-hd"><span class="en">HOW MUCH</span><h2 class="mincho">どれくらいの量が要る？</h2>
+    <p>お茶碗1杯はおよそ65g。ご家庭の人数から、目安をつくりました。</p></div>
+    <table class="t">
+      <tr><th>ご家族の人数</th><td>1日に食べるおよその量</td><td>おすすめの組み合わせ</td></tr>
+      <tr><th>おひとり</th><td>約130g（2杯）</td><td><b>3kg を隔月</b>／または5kgを3ヶ月ごと</td></tr>
+      <tr><th>お二人</th><td>約260g</td><td><b>5kg を毎月</b>（いちばん多い形です）</td></tr>
+      <tr><th>3〜4人</th><td>約520g</td><td><b>10kg を毎月</b>／または5kgを月2回</td></tr>
+      <tr><th>5人以上</th><td>約650g〜</td><td><b>10kg を月2回</b>／20kgのまとめ買いもご相談ください</td></tr>
+    </table>
+    <p style="font-size:12px;color:var(--ink3);margin-top:12px">※ お届けの間隔は毎月／隔月／3ヶ月ごとから選べます。途中で変更もできます。</p>
+  </section>
+</div>
+
+<section class="blk">
+  <div class="sec-hd"><span class="en">Q &amp; A</span><h2 class="mincho">よくいただくご質問</h2></div>
+  <div class="two">
+    <div class="bx"><h4>途中でやめられますか</h4><p>いつでも解約できます。回数の縛りはありません。次のお届けの5日前までにご連絡いただければ、その回から止まります。</p></div>
+    <div class="bx"><h4>旅行で家を空けます</h4><p>1回だけお休みにできます。マイページから日付をずらすこともできます。</p></div>
+    <div class="bx"><h4>品種を変えたい</h4><p>毎回変えていただいて構いません。「今月は夢しずく」といったご指定も、おまかせ便への切り替えもできます。</p></div>
+    <div class="bx"><h4>余ってきました</h4><p>量を減らすか、間隔を空けてください。<b>お米は生鮮品なので、余らせるより減らすほうがおいしく召し上がれます。</b></p></div>
+  </div>
+</section>
+
+<div class="cap">
+  <div class="box">
+    <h3>このページで提案していること</h3>
+    <ul>
+      <li><b>ふるさと納税の定期便が6種類回っている実績があります。</b>需要はすでに実証済みなので、自社ECでも成立すると考えました。</li>
+      <li><b>「どれくらいの量が要る?」の表がこのページの本体です。</b>定期便で人が迷うのは価格ではなく<b>量と頻度</b>です。ここを決めてあげると申し込みが進みます。</li>
+      <li><b>「余ってきました」を正直に書きました。</b>減らす提案をするほうが、結果として長く続きます。解約されるより、量を減らして残っていただくほうがずっと良いので。</li>
+      <li><b>Shopify Subscriptions（無料）で実装できます。</b>追加のアプリ費用はかかりません。</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <div class="mark mincho">葉隠れ屋</div>
+      <p>佐賀 大塚米穀店／株式会社大塚HD<br>
+      〒849-0113 佐賀県三養基郡みやき町東尾2313-3<br>
+      TEL 0942-89-2227／FAX 0942-89-5258<br>
+      営業時間 9:00〜17:00（土日祝休）<br>
+      昭和三十年、精米所から。</p>
+    </div>
+    <div><h5>お米を選ぶ</h5><ul>
+      <li><a href="list.html">品種で選ぶ</a></li>
+      <li><a href="list.html">味・食感で選ぶ</a></li>
+      <li><a href="list.html">精米度合いで選ぶ</a></li>
+      <li><a href="list.html">等級で選ぶ</a></li>
+      <li><a href="subscription.html">定期便</a></li>
+    </ul></div>
+    <div><h5>知る</h5><ul>
+      <li><a href="guide.html">お米の選び方マップ</a></li>
+      <li><a href="guide.html">おいしい炊き方</a></li>
+      <li><a href="guide.html">精米度合いの違い</a></li>
+      <li><a href="about.html">五つ星お米マイスター</a></li>
+      <li><a href="about.html">提携農家のご紹介</a></li>
+    </ul></div>
+    <div><h5>ご利用案内</h5><ul>
+      <li><a href="#">送料・お支払い</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">特定商取引法に基づく表記</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-btm">© 葉隠れ屋 ／ 佐賀 大塚米穀店（株式会社大塚HD）</div>
+</footer>
+</body>
+</html>

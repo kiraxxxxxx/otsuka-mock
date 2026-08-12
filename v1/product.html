@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>さがびより ── 商品ページ モック（案）</title>
+<style>
+  :root{
+    --paper:#faf8f4; --white:#fffefb; --ink:#1c1a17; --ink2:#5c574e; --ink3:#8f887c;
+    --line:#e6e1d6; --line2:#d5cdbd; --green:#3f5c3a; --green-l:#7a9470; --gold:#a8843c; --red:#a4453a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+  a{color:inherit;text-decoration:none}
+  .mockbar{background:#1c1a17;color:#faf8f4;font-size:11.5px;padding:7px 16px;text-align:center}
+  .mockbar b{color:#e8c87a}
+  .ph{position:relative;background:repeating-linear-gradient(135deg,#efeade 0 12px,#eae4d5 12px 24px);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ph::after{content:attr(data-note);position:absolute;font-size:11px;color:#9a917f;
+    background:rgba(255,254,251,.86);padding:5px 11px;border-radius:3px;max-width:84%;text-align:center;line-height:1.6}
+
+  header.site{background:var(--white);border-bottom:1px solid var(--line)}
+  .ribbon{background:var(--green);color:#f4f1e8;font-size:11.5px;text-align:center;padding:6px;letter-spacing:.05em}
+  .hd-top{max-width:1140px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:22px}
+  .logo .mark{font-size:19px;letter-spacing:.14em;font-weight:600}
+  .logo .sub{font-size:10.5px;color:var(--ink3);letter-spacing:.09em;margin-left:8px}
+  nav.main{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--ink2)}
+  @media(max-width:900px){nav.main{display:none}}
+
+  .crumb{max-width:1140px;margin:0 auto;padding:14px 22px;font-size:11.5px;color:var(--ink3)}
+  .crumb a:hover{color:var(--ink)}
+
+  /* ===== 商品メイン ===== */
+  .pd{max-width:1140px;margin:0 auto;padding:0 22px 60px;display:grid;grid-template-columns:1fr 1fr;gap:52px}
+  @media(max-width:900px){.pd{grid-template-columns:1fr;gap:30px}}
+
+  .gal .main{aspect-ratio:1/1}
+  .gal .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+  .gal .thumbs .ph{aspect-ratio:1/1}
+  .gal .thumbs .ph::after{font-size:9.5px;padding:3px 6px}
+
+  .info h1{margin:0 0 6px;font-size:28px;letter-spacing:.05em;font-weight:500;line-height:1.5}
+  .info .lead{font-size:12.5px;color:var(--ink3);margin:0 0 18px;letter-spacing:.03em}
+  .awards{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .aw{font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:2px;padding:3px 10px}
+  .aw.g{border-color:var(--green-l);color:var(--green)}
+
+  .desc{font-size:13.5px;color:var(--ink2);line-height:2.05;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+
+  /* 選択肢 */
+  .opt{margin-bottom:24px}
+  .opt .lb{font-size:12px;font-weight:600;letter-spacing:.06em;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+  .opt .lb i{font-style:normal;font-size:11px;color:var(--ink3);font-weight:400}
+  .choices{display:flex;gap:8px;flex-wrap:wrap}
+  .ch{border:1px solid var(--line2);background:var(--white);padding:10px 17px;font-size:13px;cursor:pointer;
+    border-radius:2px;transition:.13s;color:var(--ink2);line-height:1.4;text-align:center}
+  .ch:hover{border-color:var(--green-l)}
+  .ch.on{border-color:var(--green);background:var(--green);color:#f7f4ec}
+  .ch small{display:block;font-size:10.5px;opacity:.75;margin-top:2px}
+
+  /* 単品 or 定期 */
+  .buytype{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+  .bt{border:1px solid var(--line2);background:var(--white);padding:15px 16px;cursor:pointer;position:relative;border-radius:2px}
+  .bt.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+  .bt b{display:block;font-size:13.5px;margin-bottom:3px;font-weight:600}
+  .bt span{font-size:11.5px;color:var(--ink3);line-height:1.7;display:block}
+  .bt .save{position:absolute;top:-9px;right:10px;background:var(--gold);color:#fff;font-size:10px;padding:2px 8px;border-radius:999px}
+  @media(max-width:520px){.buytype{grid-template-columns:1fr}}
+
+  .pricebox{background:var(--white);border:1px solid var(--line);padding:20px 22px;margin-bottom:18px}
+  .pricebox .now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .pricebox .now b{font-size:31px;font-weight:600;letter-spacing:.02em}
+  .pricebox .now span{font-size:12.5px;color:var(--ink3)}
+  .pricebox .kg{font-size:12px;color:var(--ink3);margin-top:5px}
+  .pricebox .ship{font-size:12px;color:var(--green);margin-top:9px;padding-top:11px;border-top:1px dashed var(--line)}
+
+  .cart{display:block;width:100%;background:var(--green);color:#f7f4ec;border:0;padding:17px;font-size:15px;
+    letter-spacing:.08em;cursor:pointer;font-family:inherit}
+  .cart:hover{background:#35502f}
+  .subnote{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:11px;line-height:1.9}
+
+  /* 鮮度の約束 */
+  .fresh{margin-top:26px;border:1px solid var(--line);background:var(--white);padding:18px 20px}
+  .fresh h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+  .fresh h4::before{content:"";width:5px;height:5px;background:var(--green);border-radius:50%}
+  .fresh ol{margin:0;padding:0;list-style:none;display:flex;gap:0;font-size:11px;color:var(--ink2);text-align:center}
+  .fresh li{flex:1;padding:9px 4px;border-right:1px solid var(--line);line-height:1.6}
+  .fresh li:last-child{border:0}
+  .fresh li b{display:block;font-size:11.5px;color:var(--ink);margin-bottom:2px}
+
+  /* ===== 下部 ===== */
+  .lower{background:var(--white);border-top:1px solid var(--line)}
+  .lw{max-width:1140px;margin:0 auto;padding:60px 22px}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:34px;flex-wrap:wrap}
+  .tab{padding:13px 24px;font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent;cursor:pointer}
+  .tab.on{color:var(--ink);border-color:var(--green)}
+
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:56px}
+  .story .ph{aspect-ratio:4/3}
+  .story h3{margin:0 0 14px;font-size:21px;letter-spacing:.05em;font-weight:500;line-height:1.6}
+  .story p{margin:0 0 13px;font-size:13.5px;color:var(--ink2);line-height:2.05}
+  @media(max-width:900px){.story{grid-template-columns:1fr;gap:24px}}
+
+  .spec{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:56px}
+  .spec th,.spec td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .spec th{width:180px;color:var(--ink2);font-weight:500;background:var(--paper);font-size:12.5px}
+
+  .cook{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
+  .ck .ph{aspect-ratio:3/2;margin-bottom:13px}
+  .ck h4{margin:0 0 6px;font-size:14.5px;font-weight:500;letter-spacing:.04em}
+  .ck p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.9}
+  @media(max-width:820px){.cook{grid-template-columns:1fr}}
+
+  .rev{border:1px solid var(--line);padding:22px 24px;margin-bottom:18px;background:var(--paper)}
+  .rev .top{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+  .rev .stars{color:var(--gold);font-size:13px;letter-spacing:.12em}
+  .rev .who{font-size:11.5px;color:var(--ink3)}
+  .rev p{margin:0;font-size:13px;color:var(--ink2);line-height:1.95}
+  .revhd{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .revhd b{font-size:27px;font-weight:600}
+  .revhd span{font-size:12.5px;color:var(--ink3)}
+
+  .rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .rl .ph{aspect-ratio:1/1;margin-bottom:11px}
+  .rl h4{margin:0 0 4px;font-size:13.5px;font-weight:500}
+  .rl span{font-size:12px;color:var(--ink2)}
+  @media(max-width:820px){.rel{grid-template-columns:repeat(2,1fr)}}
+
+  /* 追従バー（SP） */
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line2);
+    padding:11px 16px;display:none;align-items:center;gap:13px;z-index:30;box-shadow:0 -2px 12px rgba(0,0,0,.05)}
+  .sticky .p{flex:1;font-size:12px;color:var(--ink3);line-height:1.4}
+  .sticky .p b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+  .sticky button{background:var(--green);color:#f7f4ec;border:0;padding:13px 26px;font-size:14px;font-family:inherit}
+  @media(max-width:900px){.sticky{display:flex}body{padding-bottom:70px}}
+
+  footer.site{background:#28251f;color:#8a8377;font-size:11px;text-align:center;padding:22px}
+  .cap{max-width:1140px;margin:0 auto;padding:34px 22px 46px}
+  .cap .box{border:1px dashed var(--line2);border-radius:8px;padding:20px 22px;background:var(--white)}
+  .cap h3{margin:0 0 10px;font-size:13px;letter-spacing:.05em}
+  .cap ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--ink2);line-height:1.95}
+  .cap b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="mockbar">これは<b>デザイン案</b>です ／ 写真の位置は縞模様で示しています ／ 価格・文言・レビューはすべて仮置き（2026-07-29）</div>
+
+<header class="site">
+  <div class="ribbon">ご注文をいただいてから精米します ── 精米後2日以内に発送</div>
+  <div class="hd-top">
+    <div class="logo"><span class="mark mincho">大塚米穀店</span><span class="sub">佐賀・みやき町</span></div>
+    <nav class="main"><a href="#">お米を選ぶ</a><a href="#">定期便</a><a href="#">雑穀・米粉</a><a href="#">業務用</a><a href="#">お米マイスターについて</a></nav>
+  </div>
+</header>
+
+<div class="crumb"><a href="#">ホーム</a> ／ <a href="#">お米を選ぶ</a> ／ <a href="#">品種で選ぶ</a> ／ さがびより</div>
+
+<div class="pd">
+  <div class="gal">
+    <div class="ph main" data-note="主役：炊き上がりのアップ（粒の艶が分かる正方形）"></div>
+    <div class="thumbs">
+      <div class="ph" data-note="米袋"></div>
+      <div class="ph" data-note="生米"></div>
+      <div class="ph" data-note="田んぼ"></div>
+      <div class="ph" data-note="精米機"></div>
+      <div class="ph" data-note="食卓"></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h1 class="mincho">さがびより</h1>
+    <p class="lead">令和7年産 ／ 佐賀県産 ／ 一等米</p>
+
+    <div class="awards">
+      <span class="aw">16年連続 特A</span>
+      <span class="aw g">五つ星お米マイスター厳選</span>
+      <span class="aw g">農産物検査済</span>
+    </div>
+
+    <p class="desc">粒が大きく、しっかりとした歯ごたえ。冷めても味が落ちにくいので、お弁当やおにぎりにも向いています。佐賀県が10年かけて育てた品種で、日本穀物検定協会の食味ランキングでは16年続けて最高評価の「特A」を受けています。</p>
+
+    <div class="opt">
+      <div class="lb">精米度合い <i>ご注文をいただいてから精米します</i></div>
+      <div class="choices">
+        <div class="ch on">白米</div>
+        <div class="ch">無洗米<small>+ 0円</small></div>
+        <div class="ch">玄米</div>
+        <div class="ch">五分づき</div>
+        <div class="ch">七分づき</div>
+      </div>
+    </div>
+
+    <div class="opt">
+      <div class="lb">容量</div>
+      <div class="choices">
+        <div class="ch">2kg<small>2,180円</small></div>
+        <div class="ch on">5kg<small>4,980円</small></div>
+        <div class="ch">10kg<small>8,431円</small></div>
+        <div class="ch">20kg<small>16,180円</small></div>
+      </div>
+    </div>
+
+    <div class="opt">
+      <div class="lb">お届け方法</div>
+      <div class="buytype">
+        <div class="bt on">
+          <b>1回のみ</b>
+          <span>今回だけお届けします</span>
+        </div>
+        <div class="bt">
+          <span class="save">10%お得</span>
+          <b>定期便</b>
+          <span>毎月／隔月／3ヶ月ごと<br>お休み・解約はいつでも</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricebox">
+      <div class="now"><b>4,980円</b><span>（税込・送料無料）</span></div>
+      <div class="kg">1kgあたり 996円 ／ 白米 5kg</div>
+      <div class="ship">本日15時までのご注文は、明日精米して発送します</div>
+    </div>
+
+    <button class="cart">カートに入れる</button>
+    <p class="subnote">定期便なら初回から <b>10%引き</b>、2回目以降もずっと同じ価格です</p>
+
+    <div class="fresh">
+      <h4>お手元に届くまで</h4>
+      <ol>
+        <li><b>仕入</b>提携農家から直接</li>
+        <li><b>検査</b>等級を自社で確認</li>
+        <li><b>色選</b>粒を選り分け</li>
+        <li><b>精米</b>注文を受けてから</li>
+        <li><b>発送</b>精米後2日以内</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="lower">
+  <div class="lw">
+    <div class="tabs">
+      <div class="tab on">この米について</div>
+      <div class="tab">炊き方・保存</div>
+      <div class="tab">商品情報</div>
+      <div class="tab">お客様の声</div>
+    </div>
+
+    <div class="story">
+      <div class="ph" data-note="この米を作っている農家さん（畑での立ち姿）"></div>
+      <div>
+        <h3 class="mincho">佐賀平野の、<br>粘土質の田んぼで育ちます。</h3>
+        <p>さがびよりは、夏の暑さに強い品種です。佐賀平野の重い粘土質の土は水もちがよく、根がしっかり張ります。その分、粒に厚みが出ます。</p>
+        <p>私たちは提携している農家さんの田を回り、収穫前の状態を見てから仕入れる量を決めています。同じ品種でも、田によって出来は違うからです。</p>
+        <p>届いた玄米は、まず等級を検査します。次に色彩選別機にかけて、色の悪い粒や欠けた粒を取り除きます。ここまでやって、ようやく「うちの米」になります。</p>
+      </div>
+    </div>
+
+    <table class="spec">
+      <tr><th>品種</th><td>さがびより</td></tr>
+      <tr><th>産地</th><td>佐賀県（提携農家より直接仕入れ）</td></tr>
+      <tr><th>産年</th><td>令和7年産</td></tr>
+      <tr><th>等級</th><td>一等米（自社の農産物検査員が検査）</td></tr>
+      <tr><th>精米日</th><td>ご注文をいただいてから精米します</td></tr>
+      <tr><th>保存方法</th><td>直射日光を避け、涼しい場所で保存してください。夏場は冷蔵庫の野菜室がおすすめです</td></tr>
+      <tr><th>おすすめの食べ方</th><td>お弁当・おにぎり・和食全般。冷めても硬くなりにくい品種です</td></tr>
+      <tr><th>販売者</th><td>株式会社大塚HD（大塚米穀店）／佐賀県三養基郡みやき町東尾2313-3</td></tr>
+    </table>
+
+    <div class="cook">
+      <div class="ck">
+        <div class="ph" data-note="研ぐ手元"></div>
+        <h4 class="mincho">研ぎ方</h4>
+        <p>最初の水はすぐ捨ててください。乾いた米は水を吸うのが速く、ぬかの匂いまで吸ってしまいます。あとは指を立てて20回ほど。</p>
+      </div>
+      <div class="ck">
+        <div class="ph" data-note="浸水中の米"></div>
+        <h4 class="mincho">浸ける時間</h4>
+        <p>夏は30分、冬は1時間が目安です。さがびよりは粒が大きいので、少し長めに浸けると芯が残りません。</p>
+      </div>
+      <div class="ck">
+        <div class="ph" data-note="保存容器・冷蔵庫"></div>
+        <h4 class="mincho">保存の仕方</h4>
+        <p>精米した米は、ひと月で味が落ちはじめます。密閉して野菜室へ。食べる量に合わせて買っていただくのがいちばんです。</p>
+      </div>
+    </div>
+
+    <div class="revhd"><b>4.63</b><span>お客様の声 167件 ※Yahoo!店に寄せられたものです</span></div>
+    <div class="rev">
+      <div class="top"><span class="stars">★★★★★</span><span class="who">50代・女性</span></div>
+      <p>注文してから精米されるので、届いた時の香りが違います。ずっとスーパーで買っていたのが何だったのかと思いました。</p>
+    </div>
+    <div class="rev">
+      <div class="top"><span class="stars">★★★★★</span><span class="who">40代・男性</span></div>
+      <p>お弁当に入れても硬くならないので助かっています。子どもがおにぎりをよく食べるようになりました。</p>
+    </div>
+    <div class="rev" style="margin-bottom:56px">
+      <div class="top"><span class="stars">★★★★☆</span><span class="who">60代・女性</span></div>
+      <p>定期便にしました。重い米を運ばなくていいのが本当に楽です。周期も変えられるので無駄がありません。</p>
+    </div>
+
+    <h3 class="mincho" style="font-size:19px;letter-spacing:.05em;font-weight:500;margin:0 0 22px">ほかの品種も見る</h3>
+    <div class="rel">
+      <div class="rl"><div class="ph" data-note="夢しずく"></div><h4 class="mincho">夢しずく</h4><span>4,980円 ／ 5kg</span></div>
+      <div class="rl"><div class="ph" data-note="コシヒカリ"></div><h4 class="mincho">棚田のコシヒカリ</h4><span>4,980円 ／ 5kg</span></div>
+      <div class="rl"><div class="ph" data-note="マイスターセレクト"></div><h4 class="mincho">マイスターセレクト</h4><span>5,980円 ／ 5kg</span></div>
+      <div class="rl"><div class="ph" data-note="食べ比べセット"></div><h4 class="mincho">食べ比べセット</h4><span>8,500円 ／ 5kg×2</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky">
+  <div class="p"><b>4,980円</b>さがびより 白米 5kg</div>
+  <button>カートに入れる</button>
+</div>
+
+<div class="cap">
+  <div class="box">
+    <h3>この案で提案していること</h3>
+    <ul>
+      <li><b>選択肢を「精米度合い × 容量 × 単品/定期」の3つに整理した。</b>いまは白米・無洗米・玄米が別々の商品として並んでいますが、1つの商品ページにまとめた方が、お客様は迷いません。Shopifyのバリエーション機能で実現できます。</li>
+      <li><b>五分づき・七分づきを足しました。</b>玄米は苦手だけれど健康を気にする層に効きます。設備があれば対応できるはずなので、可否をご相談させてください。</li>
+      <li><b>定期便を同じページに置いた。</b>別ページに分けると気づかれません。ここで「10%お得」を見せるのが、いちばん定期便につながります。</li>
+      <li><b>「お手元に届くまで」の5工程を図にした。</b>仕入→検査→色選→精米→発送。この5つを自社でやっている店は多くありません。<b>価格を上げる根拠がここにあります。</b></li>
+      <li><b>「本日15時までのご注文は、明日精米して発送」</b>と書きました。注文後精米は、鮮度の証明であると同時に「遅れる理由」にもなります。先に伝えておくと問い合わせが減ります。※実際の締切時間はご相談を。</li>
+      <li><b>レビューは移せません。</b>Yahoo!店の167件はモールの資産で、新サイトには持ってこられません。「Yahoo!店に寄せられた声」として紹介する形なら可能です（表記方法は要確認）。新サイトでもレビューを集める仕組みを最初から入れておきます。</li>
+      <li><b>スマホでは価格とボタンが下に固定されます。</b>お米は比較検討されるので、いつでも買える状態にしておきます。</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="site">© 大塚米穀店 / 株式会社大塚HD</footer>
+
+</body>
+</html>

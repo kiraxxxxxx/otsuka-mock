@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お米を選ぶ｜葉隠れ屋（デザイン案）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.layout{display:grid;grid-template-columns:230px 1fr;gap:34px;max-width:1140px;margin:0 auto;padding:26px 22px 62px}
+aside h4{margin:0 0 9px;font-size:12px;letter-spacing:.09em;color:var(--ink3);font-weight:600}
+aside .grp{border-bottom:1px solid var(--line);padding:0 0 16px;margin-bottom:16px}
+aside label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);padding:3px 0;cursor:pointer}
+aside label:hover{color:var(--ink)}
+aside input{accent-color:var(--green)}
+aside .cnt{margin-left:auto;font-size:11px;color:var(--ink3)}
+aside .soon{color:var(--ink3);font-size:11.5px;line-height:1.7;background:#f3f0e8;padding:8px 10px;border-radius:4px}
+.listhd{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px}
+.listhd h1{margin:0;font-size:25px;letter-spacing:.05em;font-weight:500}
+.listhd .num{font-size:12px;color:var(--ink3);margin-bottom:5px}
+.listhd .sort{margin-left:auto;font-size:12.5px;color:var(--ink2)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 20px}
+.chip{font-size:11.5px;background:var(--white);border:1px solid var(--green-l);color:var(--green);border-radius:999px;padding:4px 10px}
+.chip .x{color:var(--ink3);margin-left:5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<div class="mockbar">これは<b>デザイン案</b>です ／ 写真は<b>すべてAIで生成した仮のイメージ</b>（実際の商品・産地ではありません） ／ 店名・価格・文言も仮置き ／ <a href="index.html">案内ページへ戻る</a></div>
+<header class="site">
+  <div class="ribbon">ご注文をいただいてから精米します ── 精米後2日以内に発送</div>
+  <div class="hd-top">
+    <a class="logo" href="top.html">
+      <span class="mark mincho">葉隠れ屋</span>
+      <span class="sub">佐賀 大塚米穀店</span>
+    </a>
+    <nav class="main">
+      <a href="list.html" class="on">お米を選ぶ</a>
+      <a href="sale.html" class="hot">お買い得・訳あり</a>
+      <a href="subscription.html">定期便</a>
+      <a href="business.html">業務用・ギフト</a>
+      <a href="guide.html">お米のこと</a>
+      <a href="about.html">私たちについて</a>
+    </nav>
+    <div class="hd-icons"><span>検索</span><span>カート</span></div>
+  </div>
+</header>
+
+<div class="crumb"><a href="top.html">ホーム</a> ／ お米を選ぶ</div>
+<div class="layout">
+  <aside>
+    <div class="grp"><h4>品種</h4>
+      <label><input type="checkbox" checked>さがびより<span class="cnt">6</span></label>
+      <label><input type="checkbox">夢しずく<span class="cnt">5</span></label>
+      <label><input type="checkbox">ヒノヒカリ<span class="cnt">3</span></label>
+      <label><input type="checkbox">棚田のコシヒカリ<span class="cnt">2</span></label>
+      <label><input type="checkbox">ブレンド<span class="cnt">4</span></label>
+    </div>
+    <div class="grp"><h4>味・食感</h4>
+      <label><input type="checkbox">さっぱり<span class="cnt">6</span></label>
+      <label><input type="checkbox">もっちり<span class="cnt">5</span></label>
+      <label><input type="checkbox">バランス<span class="cnt">9</span></label>
+    </div>
+    <div class="grp"><h4>精米度合い</h4>
+      <label><input type="checkbox" checked>白米<span class="cnt">14</span></label>
+      <label><input type="checkbox">無洗米<span class="cnt">9</span></label>
+      <label><input type="checkbox">玄米<span class="cnt">7</span></label>
+      <label><input type="checkbox">五分づき<span class="cnt">4</span></label>
+      <label><input type="checkbox">七分づき<span class="cnt">4</span></label>
+    </div>
+    <div class="grp"><h4>容量</h4>
+      <label><input type="checkbox">3kg<span class="cnt">5</span></label>
+      <label><input type="checkbox">5kg<span class="cnt">12</span></label>
+      <label><input type="checkbox">10kg<span class="cnt">7</span></label>
+      <label><input type="checkbox">20kg<span class="cnt">3</span></label>
+    </div>
+    <div class="grp"><h4>価格</h4>
+      <label><input type="checkbox">〜3,000円<span class="cnt">2</span></label>
+      <label><input type="checkbox">〜4,000円<span class="cnt">6</span></label>
+      <label><input type="checkbox">〜5,000円<span class="cnt">8</span></label>
+      <label><input type="checkbox">5,001円〜<span class="cnt">4</span></label>
+    </div>
+    <div class="grp"><h4>等級</h4>
+      <label><input type="checkbox">特A<span class="cnt">6</span></label>
+      <label><input type="checkbox">一等米<span class="cnt">11</span></label>
+    </div>
+    <div class="grp"><h4>こだわり</h4>
+      <label><input type="checkbox">当日精米<span class="cnt">18</span></label>
+      <label><input type="checkbox">送料無料<span class="cnt">7</span></label>
+      <label><input type="checkbox">新米<span class="cnt">0</span></label>
+    </div>
+    <div class="grp" style="border:0"><h4>生産者・栽培方法</h4>
+      <p class="soon">取材と写真の準備ができ次第、こちらから選べるようになります。</p>
+    </div>
+  </aside>
+
+  <div>
+    <div class="listhd">
+      <h1 class="mincho">お米を選ぶ</h1>
+      <span class="num">20件中 1〜8件</span>
+      <span class="sort">並び替え：おすすめ ▾</span>
+    </div>
+    <div class="chips">
+      <span class="chip">品種：さがびより<span class="x">×</span></span>
+      <span class="chip">精米：白米<span class="x">×</span></span>
+      <span class="chip" style="border-color:var(--line2);color:var(--ink3)">条件をすべて解除</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="product.html"><span class="corner gold">人気</span><div class="thumb im" style="background-image:url(assets/var_saga.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span><span class="badge ">当日精米</span></div><h3 class="mincho">さがびより 白米 5kg</h3><p class="meta">16年連続 特A ／ 粒が大きく、冷めても旨い</p><div class="pr"><span class="now"><b>4,980</b>円<span class="kg">996円/kg</span></span></div></div></a><a class="card" href="product.html"><div class="thumb im" style="background-image:url(assets/grain_white.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span><span class="badge ">当日精米</span></div><h3 class="mincho">さがびより 無洗米 5kg</h3><p class="meta">研がずに炊ける ／ リピーターのいちばん人気</p><div class="pr"><span class="now"><b>4,940</b>円<span class="kg">988円/kg</span></span></div></div></a><a class="card" href="product.html"><span class="corner gold">上位</span><div class="thumb im" style="background-image:url(assets/pkg_premium.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span><span class="badge ">ギフト</span></div><h3 class="mincho">マイスターセレクト さがびより 5kg</h3><p class="meta">その年いちばんの田から、選び抜いた一等米</p><div class="pr"><span class="now"><b>5,980</b>円<span class="kg">1,196円/kg</span></span></div></div></a><a class="card" href="product.html"><div class="thumb im" style="background-image:url(assets/grain_brown.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span></div><h3 class="mincho">さがびより 玄米 5kg</h3><p class="meta">精米せずそのまま ／ 分づきもご指定いただけます</p><div class="pr"><span class="now"><b>4,780</b>円<span class="kg">956円/kg</span></span></div></div></a><a class="card" href="product.html"><div class="thumb im" style="background-image:url(assets/pkg_standard.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span><span class="badge ">送料無料</span></div><h3 class="mincho">さがびより 白米 10kg</h3><p class="meta">ご家族の多いご家庭に</p><div class="pr"><span class="now"><b>8,431</b>円<span class="kg">843円/kg</span></span></div></div></a><a class="card" href="product.html"><div class="thumb im" style="background-image:url(assets/polish.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">特A</span><span class="badge ">当日精米</span></div><h3 class="mincho">さがびより 五分づき 5kg</h3><p class="meta">栄養と食べやすさの間をとって</p><div class="pr"><span class="now"><b>4,880</b>円<span class="kg">976円/kg</span></span></div></div></a><a class="card" href="business.html"><div class="thumb im" style="background-image:url(assets/warehouse.jpg)"></div><div class="bd"><div class="tags"><span class="badge ">業務用</span></div><h3 class="mincho">業務用 さがびより 白米 20kg</h3><p class="meta">飲食店・給食施設の方へ</p><div class="pr"><span class="now"><b>16,180</b>円<span class="kg">809円/kg</span></span></div></div></a><a class="card" href="subscription.html"><div class="thumb im" style="background-image:url(assets/delivery.jpg)"></div><div class="bd"><div class="tags"><span class="badge g">定期便</span><span class="badge o">5%OFF</span></div><h3 class="mincho">さがびより 定期便 5kg／月</h3><p class="meta">毎月、精米したてが届きます</p><div class="pr"><span class="now"><b>4,730</b>円<span class="kg">946円/kg</span></span></div></div></a>
+    </div>
+  </div>
+</div>
+
+<div class="cap">
+  <div class="box">
+    <h3>このページで提案していること</h3>
+    <ul>
+      <li><b>左の絞り込みが、そのままカテゴリになっています。</b>Shopifyの自動コレクションで組むので、<b>商品にタグを付けるだけ</b>で全部の条件に自動で入ります。手作業のカテゴリ登録は要りません。</li>
+      <li><b>「当日精米」「送料無料」はカテゴリではなく絞り込みに置きました。</b>カテゴリにすると同じ商品が何度も出てきて、かえって選びにくくなるためです。</li>
+      <li><b>件数を横に出しています。</b>0件の条件が見えると、品揃えの穴がこちらにも分かります（例：新米は0件＝9月から埋まる）。</li>
+      <li><b>生産者・栽培方法は「準備中」と正直に書いています。</b>空のカテゴリを置くより、これから増えると伝わるほうが期待になります。</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <div class="mark mincho">葉隠れ屋</div>
+      <p>佐賀 大塚米穀店／株式会社大塚HD<br>
+      〒849-0113 佐賀県三養基郡みやき町東尾2313-3<br>
+      TEL 0942-89-2227／FAX 0942-89-5258<br>
+      営業時間 9:00〜17:00（土日祝休）<br>
+      昭和三十年、精米所から。</p>
+    </div>
+    <div><h5>お米を選ぶ</h5><ul>
+      <li><a href="list.html">品種で選ぶ</a></li>
+      <li><a href="list.html">味・食感で選ぶ</a></li>
+      <li><a href="list.html">精米度合いで選ぶ</a></li>
+      <li><a href="list.html">等級で選ぶ</a></li>
+      <li><a href="subscription.html">定期便</a></li>
+    </ul></div>
+    <div><h5>知る</h5><ul>
+      <li><a href="guide.html">お米の選び方マップ</a></li>
+      <li><a href="guide.html">おいしい炊き方</a></li>
+      <li><a href="guide.html">精米度合いの違い</a></li>
+      <li><a href="about.html">五つ星お米マイスター</a></li>
+      <li><a href="about.html">提携農家のご紹介</a></li>
+    </ul></div>
+    <div><h5>ご利用案内</h5><ul>
+      <li><a href="#">送料・お支払い</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">特定商取引法に基づく表記</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-btm">© 葉隠れ屋 ／ 佐賀 大塚米穀店（株式会社大塚HD）</div>
+</footer>
+</body>
+</html>
